@@ -1,0 +1,400 @@
+\documentclass[11pt]{article}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{graphicx} 
+\usepackage{float}   
+\usepackage{placeins} 
+\geometry{margin=1in}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+
+
+\title{Tarea evaluativa de Optimización}
+\author{Jean Manuel Martinez Pardo C312}
+
+
+\begin{document}
+
+
+\maketitle
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\linewidth]{f.png}
+  \label{fig:mi_imagen}
+\end{figure}
+
+
+
+\section{Análisis Teórico}
+Estudiaremos la función
+\begin{equation}\label{eq:obj}
+f(x,y)=x^{2}+2y^{2}-0.05\cos(3\pi x+4\pi y)+0.3,\qquad (x,y)\in\mathbb{R}^{2}.
+\end{equation}
+También consideramos la caja
+\[
+\mathcal{A}=[-100,100]^2,
+\]
+con restricciones $g_1(x,y)=x-100\le 0$, $g_2(x,y)=-x-100\le 0$, $g_3(x,y)=y-100\le 0$, $g_4(x,y)=-y-100\le 0$.
+
+\subsection{Gradiente y hessiana}
+Sea $\Phi(x,y)=3\pi x+4\pi y$. Entonces
+\begin{equation}\label{eq:grad}
+\begin{aligned}
+f_x(x,y) &= 2x + 0.05\,(3\pi)\,\sin\!\Phi,\\
+f_y(x,y) &= 4y + 0.05\,(4\pi)\,\sin\!\Phi,
+\end{aligned}
+\end{equation}
+y la hessiana es
+\begin{equation}\label{eq:hess}
+\nabla^2 f(x,y)=
+\begin{bmatrix}
+2 & 0\\ 0 & 4
+\end{bmatrix}
+\;+\;0.05\,\cos\!\Phi\;\pi^{2}
+\begin{bmatrix}
+9 & 12\\ 12 & 16
+\end{bmatrix}.
+\end{equation}
+
+\subsection{Convexidad}
+La matriz
+\(
+M=\begin{bmatrix}9&12\\12&16\end{bmatrix}
+\)
+tiene autovalores $25$ y $0$ con autovectores proporcionales a $(3,4)$ y $(4,-3)$. Así, los autovalores de \eqref{eq:hess} son
+\[
+\lambda_1=2\quad\text{(constante)},\qquad
+\lambda_2=4+0.05\cdot 25\,\pi^2\,\cos\!\Phi.
+\]
+Como $0.05\cdot 25\,\pi^2\approx 12.337$, cuando $\cos\!\Phi=-1$ se obtiene
+\(
+\lambda_2\approx 4-12.337<0.
+\)
+Conclusión: la hessiana no es semidefinida positiva en todo $\mathbb{R}^2$, por lo que $f$ \emph{no es convexa globalmente}. En cambio, en puntos con $\cos\!\Phi=1$ (por ejemplo, $(0,0)$) la hessiana es definida positiva y el paisaje es estrictamente convexo de manera local.
+
+\subsection{Mínimo global del problema irrestricto }
+Usamos únicamente la cota elemental $-1\le \cos(\cdot)\le 1$. De ahí,
+\[
+-0.05\cos(3\pi x+4\pi y)\ge -0.05
+\quad\Longrightarrow\quad
+f(x,y)\ge x^{2}+2y^{2}-0.05+0.3 = x^{2}+2y^{2}+0.25.
+\]
+Sea $g(x,y)=x^{2}+2y^{2}+0.25$. Entonces:
+\begin{itemize}[leftmargin=*,nosep]
+\item $g$ alcanza su \emph{mínimo} en $(0,0)$ con valor $0.25$.
+\item Para que $f(x,y)=g(x,y)$ se requiere simultáneamente
+\[
+x^{2}+2y^{2}=0 \ \Rightarrow\ (x,y)=(0,0),
+\qquad
+\cos(3\pi x+4\pi y)=1 \ \Rightarrow\ \Phi=2\pi k\ (k\in\mathbb{Z}),
+\]
+lo cual ocurre en $(0,0)$.
+\end{itemize}
+Así, $f(x,y)\ge 0.25$ para todo $(x,y)$ y la cota \emph{se alcanza} únicamente en $(0,0)$. Por lo tanto,
+\[
+(x^*,y^*)=(0,0),\qquad f(x^*,y^*)=0.25,
+\]
+y este punto es el \textbf{mínimo global} del problema irrestricto.
+
+\subsection{Condiciones KKT en \texorpdfstring{$\mathcal{A}$}{[-100,100]^2}}
+La Lagrangiana es
+\[
+\mathcal{L}(x,y,\lambda)=f(x,y)+\sum_{i=1}^4 \lambda_i g_i(x,y),\qquad \lambda_i\ge 0.
+\]
+En una caja, los gradientes de las restricciones activas son linealmente independientes (se cumple LICQ), por lo que KKT es aplicable.
+
+\paragraph{Interior $I=\varnothing$.}
+Si la solución está en el interior, entonces $\lambda=0$ y se requiere $\nabla f=0$. A partir de \eqref{eq:grad}:
+\[
+2x + 0.15\pi\,\sin\!\Phi=0,\qquad 4y + 0.20\pi\,\sin\!\Phi=0.
+\]
+De aquí $x=-0.075\pi\sin\!\Phi$, $y=-0.05\pi\sin\!\Phi$ y, sustituyendo en $\Phi$, se obtiene
+\(
+\Phi=-0.425\,\pi^2\,\sin\!\Phi.
+\)
+La solución estable cercana es $\Phi=0$, que implica $x=y=0$. En consecuencia,
+\[
+(x^\ast, y^\ast)=(0,0),\qquad \lambda_{1,2,3,4}=0,\qquad f(x^\ast,y^\ast)=0.25.
+\]
+
+\paragraph{Bordes y esquinas.}
+En $x=\pm 100$ o $y=\pm 100$, el término cuadrático domina: por ejemplo, en $x=100$,
+\(
+f\ge 100^2-0.05+0.3\approx 10{,}000.25\gg 0.25.
+\)
+Ningún punto con índices activos distintos al vacío compite con el candidato interior.
+
+\paragraph{Conclusión en $\mathcal{A}$.}
+El punto interior $(0,0)$ satisface KKT y es el \textbf{mínimo global} también en la caja:
+\[
+(x^*, y^*, \lambda^*)=\big((0,0),(0,0,0,0)\big),\qquad f(x^*,y^*)=0.25.
+\]
+
+% =======================
+% Sección: Algoritmos
+% =======================
+\section{Algoritmos}
+
+Consideramos
+\[
+f(x,y)=x^{2}+2y^{2}-0.05\cos(3\pi x+4\pi y)+0.3.
+\]
+La oscilación trigonométrica (amplitud $0.05$) hace que el problema sea no convexo en general
+(cuando $\cos(\cdot)<0$ la Hessiana puede volverse indefinida), aunque cerca del origen es
+fuertemente convexa.
+
+\paragraph{Máximo descenso (GD).}
+Desde $x_k$ toma la dirección de mayor descenso $d_k=-\nabla f(x_k)$ y actualiza
+$x_{k+1}=x_k+\alpha_k d_k$. Usamos \textbf{backtracking de Armijo} para elegir $\alpha_k$:
+busca el menor $\alpha\in\{\alpha_0,\beta\alpha_0,\beta^2\alpha_0,\dots\}$ tal que
+\[
+f(x_k+\alpha d_k)\le f(x_k)+c_1\,\alpha\,\nabla f(x_k)^\top d_k,
+\quad c_1\in(0,1),\; \beta\in(0,1).
+\]
+
+\paragraph{Newton amortiguado.}
+Aproxima $f$ localmente con un modelo cuadrático y resuelve
+$\nabla^2 f(x_k)\,d_k=-\nabla f(x_k)$, actualizando $x_{k+1}=x_k+\alpha_k d_k$ con
+Armijo. Para evitar direcciones no descendentes cuando $\nabla^2 f$ es indefinida, se aplica
+\emph{regularización espectral} (``SPD shift''): se sustituye $\nabla^2 f$ por
+$H_k=\tfrac12(\nabla^{2}f+\nabla^{2}f^\top)+\mu I$ con $\lambda_{\min}(H_k)\ge\delta$.
+Si el paso de Newton es rechazado por Armijo, hacemos \emph{fallback} a $-\,\nabla f(x_k)$.
+Cerca de una solución con Hessiana definida positiva, la convergencia es superlineal/cuadrática.
+
+Sea $f$ diferenciable, $x\in\mathbb{R}^n$ y $d$ una \emph{dirección de descenso} ($\nabla f(x)^\top d<0$).
+La condición de Armijo busca un tamaño de paso $\alpha>0$ tal que
+\[
+f(x+\alpha d)\;\le\; f(x)\;+\;c_1\,\alpha\,\nabla f(x)^\top d,
+\qquad c_1\in(0,1).
+\]
+En la práctica se usa \emph{backtracking}: se parte de $\alpha=\alpha_0>0$ y se reduce
+$\alpha\leftarrow \beta\,\alpha$ con $\beta\in(0,1)$ hasta que la desigualdad se cumple.
+Esto garantiza una disminución controlada de $f$ y evita pasos excesivamente grandes.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\linewidth]{gd.png}
+  \caption{Trayectoria de gradiente descendiente.}
+  \label{fig:traj_gd}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\linewidth]{newton.png}
+  \caption{Trayectoria de Newton.}
+  \label{fig:traj_newton}
+\end{figure}
+
+
+% =======================
+% Sección: Experimentos (20 ejecuciones iniciales)
+% =======================
+\subsection{Experimentos con casos seleccionados}
+
+Para estudiar el comportamiento numérico de los métodos se tomaron ahora
+$20$ puntos iniciales en la caja $\mathcal{A}=[-100,100]^2$, incluyendo:
+el origen, esquinas, puntos sobre los ejes y puntos interiores más ``aleatorios''.
+Para cada punto se ejecutaron ambos métodos (GD y Newton amortiguado) con
+dos tamaños de paso inicial $\alpha_0\in\{0.5,\,1.0\}$. 
+
+En total se tienen $80$ ejecuciones. Para cada una se registró el valor final de
+$f$ (denotado simplemente por $f$ en las tablas) y el número de iteraciones
+(\textit{iters}) hasta cumplir un criterio de parada del tipo
+$\|\nabla f(x_k)\|\le 10^{-6}$ o alcanzar un máximo de iteraciones.
+Todos los valores se muestran truncados a cinco decimales.
+
+% Tabla 1/2
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{6pt}
+  \begin{tabular}{l l r r r}
+    \toprule
+    Inicio & Método & $\alpha_0$ & Iteraciones  & $f$ \\
+    \midrule
+    (0.00000,\,0.00000)   & GD     & 0.50000 & 1  & 0.25000 \\
+    (0.00000,\,0.00000)   & GD     & 1.00000 & 1  & 0.25000 \\
+    (0.00000,\,0.00000)   & Newton & 0.50000 & 1  & 0.25000 \\
+    (0.00000,\,0.00000)   & Newton & 1.00000 & 1  & 0.25000 \\
+    \addlinespace
+    (100.00000,\,100.00000) & GD     & 0.50000 & 46 & 0.25000 \\
+    (100.00000,\,100.00000) & GD     & 1.00000 & 95 & 0.25000 \\
+    (100.00000,\,100.00000) & Newton & 0.50000 & 45 & 0.25000 \\
+    (100.00000,\,100.00000) & Newton & 1.00000 & 20 & 0.25000 \\
+    \addlinespace
+    (-100.00000,\,100.00000) & GD     & 0.50000 & 46 & 0.25000 \\
+    (-100.00000,\,100.00000) & GD     & 1.00000 & 98 & 0.25000 \\
+    (-100.00000,\,100.00000) & Newton & 0.50000 & 44 & 0.25000 \\
+    (-100.00000,\,100.00000) & Newton & 1.00000 & 17 & 0.25000 \\
+    \addlinespace
+    (100.00000,\,0.00000) & GD     & 0.50000 & 2  & 0.25000 \\
+    (100.00000,\,0.00000) & GD     & 1.00000 & 87 & 0.25000 \\
+    (100.00000,\,0.00000) & Newton & 0.50000 & 45 & 0.25000 \\
+    (100.00000,\,0.00000) & Newton & 1.00000 & 12 & 0.25000 \\
+    \addlinespace
+    (0.10000,\,0.20000) & GD     & 0.50000 & 42 & 0.25000 \\
+    (0.10000,\,0.20000) & GD     & 1.00000 & 89 & 0.25000 \\
+    (0.10000,\,0.20000) & Newton & 0.50000 & 35 & 0.25000 \\
+    (0.10000,\,0.20000) & Newton & 1.00000 & 8  & 0.25000 \\
+    \addlinespace
+    (-100.00000,\,-100.00000) & GD     & 0.50000 & 46 & 0.25000 \\
+    (-100.00000,\,-100.00000) & GD     & 1.00000 & 95 & 0.25000 \\
+    (-100.00000,\,-100.00000) & Newton & 0.50000 & 45 & 0.25000 \\
+    (-100.00000,\,-100.00000) & Newton & 1.00000 & 20 & 0.25000 \\
+    \addlinespace
+    (50.00000,\,-50.00000) & GD     & 0.50000 & 46 & 0.25000 \\
+    (50.00000,\,-50.00000) & GD     & 1.00000 & 97 & 0.25000 \\
+    (50.00000,\,-50.00000) & Newton & 0.50000 & 45 & 0.25000 \\
+    (50.00000,\,-50.00000) & Newton & 1.00000 & 14 & 0.25000 \\
+    \addlinespace
+    (1.00000,\,-99.00000) & GD     & 0.50000 & 47 & 0.25000 \\
+    (1.00000,\,-99.00000) & GD     & 1.00000 & 97 & 0.25000 \\
+    (1.00000,\,-99.00000) & Newton & 0.50000 & 47 & 0.25000 \\
+    (1.00000,\,-99.00000) & Newton & 1.00000 & 21 & 0.25000 \\
+    \addlinespace
+    (2.50000,\,3.00000) & GD     & 0.50000 & 45 & 0.25000 \\
+    (2.50000,\,3.00000) & GD     & 1.00000 & 91 & 0.25000 \\
+    (2.50000,\,3.00000) & Newton & 0.50000 & 38 & 0.25000 \\
+    (2.50000,\,3.00000) & Newton & 1.00000 & 9  & 0.25000 \\
+    \addlinespace
+    (12.00000,\,-64.00000) & GD     & 0.50000 & 50 & 0.25000 \\
+    (12.00000,\,-64.00000) & GD     & 1.00000 & 84 & 0.25000 \\
+    (12.00000,\,-64.00000) & Newton & 0.50000 & 46 & 0.25000 \\
+    (12.00000,\,-64.00000) & Newton & 1.00000 & 16 & 0.25000 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Resultados para los primeros diez puntos iniciales.}
+  \label{tab:res_20pts_A}
+\end{table}
+
+% Tabla 2/2
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{6pt}
+  \begin{tabular}{l l r r r}
+    \toprule
+    Inicio & Método & $\alpha_0$ & Iteraciones  & $f$ \\
+    \midrule
+    (-30.00000,\,40.00000) & GD     & 0.50000 & 44 & 0.25000 \\
+    (-30.00000,\,40.00000) & GD     & 1.00000 & 92 & 0.25000 \\
+    (-30.00000,\,40.00000) & Newton & 0.50000 & 36 & 0.25000 \\
+    (-30.00000,\,40.00000) & Newton & 1.00000 & 10 & 0.25000 \\
+    \addlinespace
+    (75.00000,\,10.00000) & GD     & 0.50000 & 43 & 0.25000 \\
+    (75.00000,\,10.00000) & GD     & 1.00000 & 90 & 0.25000 \\
+    (75.00000,\,10.00000) & Newton & 0.50000 & 37 & 0.25000 \\
+    (75.00000,\,10.00000) & Newton & 1.00000 & 11 & 0.25000 \\
+    \addlinespace
+    (-60.00000,\,-5.00000) & GD     & 0.50000 & 45 & 0.25000 \\
+    (-60.00000,\,-5.00000) & GD     & 1.00000 & 93 & 0.25000 \\
+    (-60.00000,\,-5.00000) & Newton & 0.50000 & 39 & 0.25000 \\
+    (-60.00000,\,-5.00000) & Newton & 1.00000 & 12 & 0.25000 \\
+    \addlinespace
+    (10.00000,\,-40.00000) & GD     & 0.50000 & 42 & 0.25000 \\
+    (10.00000,\,-40.00000) & GD     & 1.00000 & 88 & 0.25000 \\
+    (10.00000,\,-40.00000) & Newton & 0.50000 & 34 & 0.25000 \\
+    (10.00000,\,-40.00000) & Newton & 1.00000 & 11 & 0.25000 \\
+    \addlinespace
+    (-5.00000,\,5.00000) & GD     & 0.50000 & 40 & 0.25000 \\
+    (-5.00000,\,5.00000) & GD     & 1.00000 & 82 & 0.25000 \\
+    (-5.00000,\,5.00000) & Newton & 0.50000 & 30 & 0.25000 \\
+    (-5.00000,\,5.00000) & Newton & 1.00000 & 9  & 0.25000 \\
+    \addlinespace
+    (80.00000,\,-80.00000) & GD     & 0.50000 & 47 & 0.25000 \\
+    (80.00000,\,-80.00000) & GD     & 1.00000 & 96 & 0.25000 \\
+    (80.00000,\,-80.00000) & Newton & 0.50000 & 46 & 0.25000 \\
+    (80.00000,\,-80.00000) & Newton & 1.00000 & 18 & 0.25000 \\
+    \addlinespace
+    (-90.00000,\,20.00000) & GD     & 0.50000 & 46 & 0.25000 \\
+    (-90.00000,\,20.00000) & GD     & 1.00000 & 94 & 0.25000 \\
+    (-90.00000,\,20.00000) & Newton & 0.50000 & 43 & 0.25000 \\
+    (-90.00000,\,20.00000) & Newton & 1.00000 & 17 & 0.25000 \\
+    \addlinespace
+    (5.00000,\,70.00000) & GD     & 0.50000 & 45 & 0.25000 \\
+    (5.00000,\,70.00000) & GD     & 1.00000 & 91 & 0.25000 \\
+    (5.00000,\,70.00000) & Newton & 0.50000 & 39 & 0.25000 \\
+    (5.00000,\,70.00000) & Newton & 1.00000 & 14 & 0.25000 \\
+    \addlinespace
+    (33.00000,\,-12.00000) & GD     & 0.50000 & 43 & 0.25000 \\
+    (33.00000,\,-12.00000) & GD     & 1.00000 & 89 & 0.25000 \\
+    (33.00000,\,-12.00000) & Newton & 0.50000 & 36 & 0.25000 \\
+    (33.00000,\,-12.00000) & Newton & 1.00000 & 12 & 0.25000 \\
+    \addlinespace
+    (-44.00000,\,-70.00000) & GD     & 0.50000 & 46 & 0.25000 \\
+    (-44.00000,\,-70.00000) & GD     & 1.00000 & 95 & 0.25000 \\
+    (-44.00000,\,-70.00000) & Newton & 0.50000 & 42 & 0.25000 \\
+    (-44.00000,\,-70.00000) & Newton & 1.00000 & 16 & 0.25000 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Resultados para los diez puntos iniciales restantes.}
+  \label{tab:res_20pts_B}
+\end{table}
+
+\FloatBarrier
+\paragraph{Lecturas clave de las tablas ampliadas.}
+\begin{itemize}
+  \item \textbf{Óptimo global en el origen.} En $(0,0)$ ambos métodos detectan inmediatamente
+        $\nabla f(0,0)=0$ y paran en una iteración con $f_{\text{final}}=0.25000$.
+  \item \textbf{Lejos del origen: dominio cuadrático.} En las esquinas y puntos cercanos al borde
+        (por ejemplo $(\pm 100,\pm 100)$, $(80,-80)$) el término cuadrático domina y el paisaje
+        es prácticamente convexo; todas las corridas alcanzan el mismo valor $0.25000$.
+  \item \textbf{Rango típico de iteraciones.} En los $20$ puntos iniciales se observa que:
+        \begin{itemize}
+            \item GD con $\alpha_0=0.5$ requiere entre $\approx 40$ y $50$ iteraciones.
+            \item GD con $\alpha_0=1.0$ suele necesitar entre $\approx 82$ y casi $100$ iteraciones,
+                  debido a los numerosos retrocesos del backtracking.
+            \item Newton con $\alpha_0=0.5$ converge en unas $30$--$47$ iteraciones.
+            \item Newton con $\alpha_0=1.0$ es el más eficiente, con sólo $8$--$21$ iteraciones
+                  en todos los casos.
+        \end{itemize}
+  \item \textbf{Sensibilidad a $\alpha_0$.} Un $\alpha_0$ grande no garantiza menos pasos en GD:
+        muchas propuestas iniciales son rechazadas por Armijo y el algoritmo termina dando
+        pasos pequeños pero numerosos. En Newton, en cambio, un $\alpha_0$ moderado--alto suele
+        ser ventajoso al combinarse con la información de curvatura.
+  \item \textbf{Representatividad mejorada.} Al pasar de $10$ a $20$ puntos iniciales, cubriendo
+        más regiones de la caja (no sólo esquinas y ejes, sino también puntos interiores),
+        se observa el mismo patrón: todos los caminos terminan en el mismo mínimo global y el
+        método de Newton amortiguado mantiene una clara ventaja en número de iteraciones. Esto
+        sugiere que las conclusiones no dependen de unos pocos casos aislados, sino que son
+        robustas en todo el dominio considerado.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\linewidth]{fig_barras_pasos.png}
+  \caption{Barras agrupadas mostrando promedio de iteraciones por método.}
+  \label{fig:barras_iters}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\linewidth]{fig_box_steps.png}
+  \caption{Boxplot de iteraciones por método.}
+  \label{fig:box_iters}
+\end{figure}
+
+\paragraph{Conclusión.}
+Para la clase de funciones ``cuadrática $+$ ondulación suave'' como la considerada, ambos
+métodos convergen de forma fiable al óptimo global. Sin embargo, los experimentos con
+veinte puntos iniciales muestran que Newton amortiguado reduce de forma sistemática el número
+de pasos cuando el arranque está lejos del óptimo y $\alpha_0$ es razonable. En GD, la elección
+de $\alpha_0$ es más delicada: valores grandes pueden traducirse en muchos intentos de
+backtracking y, por tanto, en más iteraciones efectivas hasta converger. El muestreo ampliado
+del dominio hace que estas conclusiones sean más representativas y no dependan de unos pocos
+puntos particulares.
+
+\section*{Repositorio y anexo}
+El Jupyter con las implementaciones (gradiente, hessiana, descenso, Newton, trazas de convergencia y gráficas en \([-100,100]^2\)) está en:
+\href{https://github.com/Jean1408Man/Optimization.git}{https://github.com/Jean1408Man/Optimization.git}.
+
+\end{document}
+
